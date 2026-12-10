@@ -6,6 +6,16 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
+    reports: 'レポート',
+    groupOperations: 'オペレーション',
+    groupPlanning: '計画',
+    groupFinance: '財務とインサイト',
+    mainNavigation: 'メインナビゲーション',
+    collapseSidebar: 'サイドバーを折りたたむ',
+    expandSidebar: 'サイドバーを展開',
+    openMenu: 'ナビゲーションメニューを開く',
+    closeMenu: 'ナビゲーションメニューを閉じる',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -111,6 +121,14 @@ export default {
     avgOrderValue: '平均注文額',
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
+    submittedOrders: '発注済みオーダー',
+    noSubmittedOrders: '補充発注はまだありません',
+    submittedTable: {
+      submittedDate: '発注日',
+      items: '品目',
+      totalCost: '合計金額',
+      leadTime: 'リードタイム（日）'
+    },
     quantity: '数量',
     table: {
       orderNumber: '注文番号',
@@ -188,6 +206,36 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '需要ギャップを優先し、予算内で推奨補充数量を提案します',
+    budget: '利用可能な予算',
+    budgetUsed: '使用予算',
+    budgetRemaining: '残予算',
+    recommendations: '推奨補充品目',
+    noRecommendations: '選択した予算で補充が必要な品目はありません',
+    orderLeadTime: '注文リードタイム',
+    daysValue: '{count}日',
+    totalCost: '合計金額',
+    selectedItems: '選択品目数',
+    placeOrder: '発注する',
+    submitting: '送信中...',
+    orderSuccess: '注文 {orderNumber} を送信しました。納品予定日: {date}',
+    orderFailed: '発注に失敗しました',
+    table: {
+      sku: 'SKU',
+      itemName: '品名',
+      trend: 'トレンド',
+      demandGap: '需要ギャップ',
+      quantity: '推奨数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム（日）',
+      include: '含める'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -195,7 +243,8 @@ export default {
     category: 'カテゴリ',
     orderStatus: '注文ステータス',
     all: 'すべて',
-    allMonths: 'すべての月'
+    allMonths: 'すべての月',
+    resetAll: 'すべてのフィルターをリセット'
   },
 
   // Statuses
@@ -206,7 +255,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '発注済み'
   },
 
   // Trends
@@ -278,7 +328,8 @@ export default {
   profile: {
     profileDetails: 'プロフィール詳細',
     myTasks: 'マイタスク',
-    logout: 'ログアウト'
+    logout: 'ログアウト',
+    menuLabel: 'アカウントメニュー'
   },
 
   // Profile Details Modal

@@ -1,6 +1,19 @@
 <template>
-  <div class="filters-bar">
+  <header class="app-toolbar filters-bar">
     <div class="filters-container">
+      <!-- Hamburger is only visible below 768px, where the sidebar is a drawer -->
+      <button
+        type="button"
+        class="menu-btn"
+        :aria-label="t('nav.openMenu')"
+        :title="t('nav.openMenu')"
+        :aria-expanded="isMobileOpen"
+        aria-controls="app-sidebar"
+        @click="openMobile"
+      >
+        <NavIcon name="menu" />
+      </button>
+
       <div class="filters-grid">
         <div class="filter-group">
           <label>{{ t('filters.timePeriod') }}</label>
@@ -59,22 +72,26 @@
         class="reset-filters-btn"
         @click="resetFilters"
         :disabled="!hasActiveFilters"
-        title="Reset all filters"
+        :title="t('filters.resetAll')"
+        :aria-label="t('filters.resetAll')"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
         </svg>
       </button>
     </div>
-  </div>
+  </header>
 </template>
 
 <script>
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { useSidebar } from '../composables/useSidebar'
+import NavIcon from './NavIcon.vue'
 
 export default {
   name: 'FilterBar',
+  components: { NavIcon },
   setup() {
     const {
       selectedPeriod,
@@ -86,9 +103,12 @@ export default {
     } = useFilters()
 
     const { t } = useI18n()
+    const { isMobileOpen, openMobile } = useSidebar()
 
     return {
       t,
+      isMobileOpen,
+      openMobile,
       selectedPeriod,
       selectedLocation,
       selectedCategory,
@@ -101,94 +121,124 @@ export default {
 </script>
 
 <style scoped>
-.filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 0;
-  position: sticky;
-  top: 70px;
-  z-index: 90;
-}
-
+/* Sticky positioning, surface and border come from the global .app-toolbar */
 .filters-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-7);
 }
 
 .filters-grid {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
   flex: 1;
+  min-width: 0;
 }
 
 .filter-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .filter-group label {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: #64748b;
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
 .filter-select {
-  padding: 0.4rem 0.75rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.813rem;
-  color: #0f172a;
-  background: white;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color var(--transition), box-shadow var(--transition);
   font-weight: 500;
   min-width: 140px;
 }
 
 .filter-select:hover {
-  border-color: #94a3b8;
+  border-color: var(--color-text-subtle);
 }
 
 .filter-select:focus {
   outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
 
-.reset-filters-btn {
+.reset-filters-btn,
+.menu-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  color: #64748b;
+  width: 36px;
+  height: 36px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
   flex-shrink: 0;
 }
 
-.reset-filters-btn:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
+.reset-filters-btn:hover:not(:disabled),
+.menu-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
 }
 
 .reset-filters-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .reset-filters-btn svg {
   width: 18px;
   height: 18px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* Tablet and mobile: tighter padding */
+@media (max-width: 1199px) {
+  .filters-container {
+    padding: var(--space-3) var(--space-5);
+  }
+}
+
+/* Mobile: hamburger appears and filters scroll sideways inside the toolbar
+   so the sticky bar stays one row tall and the page never scrolls horizontally */
+@media (max-width: 767px) {
+  .menu-btn {
+    display: flex;
+  }
+
+  .filters-container {
+    padding: var(--space-2) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .filters-grid {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: var(--space-1) 0;
+  }
+
+  .filter-group {
+    flex-shrink: 0;
+  }
 }
 </style>
